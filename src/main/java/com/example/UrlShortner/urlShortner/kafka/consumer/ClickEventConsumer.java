@@ -29,6 +29,10 @@ public class ClickEventConsumer {
   )
   public void consume(ClickCount event){
 
+    System.out.println("Received Click Event: " + event);
+
+    System.out.println("Received URL ID: " + event.shortUrl());
+
     Url url = urlRepository.findByShortUrl(event.shortUrl()).
               orElseThrow(() -> new UrlNotFoundException("url not found"));
 
